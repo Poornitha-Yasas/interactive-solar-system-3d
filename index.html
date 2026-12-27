@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive 3D Solar System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <!-- Procedural 3D Solar System canvas -->
+  <canvas id="space" aria-label="Interactive 3D Solar System canvas"></canvas>
+
+  <!-- Razor-thin floating top HUD -->
+  <div class="hud">
+    <header class="title">
+      <h1>Solar System</h1>
+      <p><span id="tracking">3D Model</span></p>
+    </header>
+
+    <div class="controls glass" role="toolbar" aria-label="Simulation controls">
+      <div class="speed">
+        <input type="range" id="speed" min="0" max="5" step="0.1" value="1" aria-label="Orbit speed" />
+        <span id="speedVal">1.0×</span>
+      </div>
+      <span class="divider" aria-hidden="true"></span>
+      <div class="buttons">
+        <button type="button" id="pauseBtn" title="Pause (Space)" aria-label="Pause simulation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" /></svg>
+        </button>
+        <button type="button" id="orbitBtn" class="on" title="Toggle orbits" aria-label="Toggle orbits" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <ellipse cx="12" cy="12" rx="9" ry="4.8" transform="rotate(-24 12 12)" />
+            <circle cx="12" cy="12" r="1.8" />
+          </svg>
+        </button>
+        <button type="button" id="labelBtn" class="on" title="Toggle labels" aria-label="Toggle labels" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M5 12h14M5 17h6" /></svg>
+        </button>
+        <button type="button" id="resetBtn" title="Reset view" aria-label="Reset camera view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4M4.5 4.2v3.8h3.8" /></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact translucent planet info card -->
+  <aside class="info glass" id="info" aria-live="polite" aria-label="Selected body details">
+    <div class="info-top">
+      <div class="info-meta">
+        <span class="info-dot" id="infoDot"></span>
+        <span class="info-type" id="infoType"></span>
+      </div>
+      <div class="info-actions">
+        <button type="button" class="icon-btn" id="prevBody" title="Previous body" aria-label="Previous body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg>
+        </button>
+        <button type="button" class="icon-btn" id="nextBody" title="Next body" aria-label="Next body">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+        </button>
+        <button type="button" class="icon-btn" id="closeInfo" title="Close (Esc)" aria-label="Close details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></svg>
+        </button>
+      </div>
+    </div>
+    <h2 id="infoName"></h2>
+    <p class="info-desc" id="infoDesc"></p>
+    <dl class="stats" id="infoStats"></dl>
+    <p class="fact" id="infoFact"></p>
+  </aside>
+
+  <p class="hint" id="hint">Drag to orbit · Scroll to zoom · Click a planet</p>
+
+  <!-- Slim bottom selector capsule -->
+  <nav class="planet-bar glass" id="planetBar" aria-label="Celestial bodies"></nav>
+
+  <script src="./script.js"></script>
+</body>
+
+</html>
